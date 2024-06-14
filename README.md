@@ -117,11 +117,25 @@ Coroutines을 적용하여 비동기 요청을 리팩터링한다.
 ## 아직 해야 하는 것
 
 - [ ] 뷰모델 테스트. ⭐️⭐️⭐️⭐️ 꼭 해보고 싶음!! 코루틴을 코루틴 답게 사용하지 못하고 있는 것 같음!
-- [ ] 4 단계 적용하면서 
-  - [ ] OrderRepository 를 수정함. -> 테스트 다시 해야 함.
-  - [ ] CartRepository 와 OrderRepository 의 기능이 겹치게 되고, 사용하지 않는 것들이 생김. 개선! 
+- [ ] 4 단계 적용하면서
+    - [ ] OrderRepository 를 수정함. -> 테스트 다시 해야 함.
+    - [ ] CartRepository 와 OrderRepository 의 기능이 겹치게 되고, 사용하지 않는 것들이 생김. 개선!
 - [ ] 쿠폰 도메인 쪽 테스트
 - [ ] 뒤로 가기 버튼, 네비게이션,
 - [ ] 이벤트 핸들링. 뷰모델에서 관련 객체를 갖게 해서 옵저빙하면 될 듯.
 - [ ] Repository 쪽 로직 개선
 - [ ] holder_coupon 에서 체크 박스를 클릭했을 때 vs 뷰 자체를 클릭했을 때
+
+## 마지막 리팩터링
+
+- [ ] holder_cart, holder_product, fragment_product_detail 은 item_change_button 을 include 로 사용 중.
+  - Before: + 나 - 를 눌렀을 때 증/감 수량을 매직 넘버 '1' 로 넣어줌.
+  - 이것을 상수화 했다. holder_cart 와 holder_product 에서는 Ui 모델의 companion object 에서 가져옴. 
+
+- [ ] CartApiService 를 인터페이스로 함 
+  - 왜냐하면 레트로핏이 아닌, 다른 방법으로 통신할 수도 있기 때문 
+
+- [ ] FakeCartDataSource 새로 만듦
+  - [ ] 여기서 디스패처를 주입한다 
+
+- [ ] CartViewModel 에서 OrderRepo 에 저장하는 것을 실패하면?
