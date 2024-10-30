@@ -65,5 +65,4 @@ class FlowIsColdStudyTest18 {
             println("collected values: $emittedValues")
             emittedValues shouldBe listOf("User 0 in Name", "User 1 in Name")
         }
-
 }
